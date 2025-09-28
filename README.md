@@ -14,7 +14,7 @@ return MaterialApp(
 debugShowCheckedModeBanner: false, //this hides the debug banner
 title: 'Flutter Demo',
 theme: ThemeData(
-// This is the theme of your application.
+// This i  s the theme of your application.
 //
 // TRY THIS: Try running your application with "flutter run". You'll see
 // the application has a purple toolbar. Then, without quitting the app,
