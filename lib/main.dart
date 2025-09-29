@@ -123,6 +123,8 @@ class _MyHomePageState extends State<MyHomePage> {
         appBar: AppBar(
           actions: [
             OutlinedButton(onPressed: (){  }, child: Image.asset("images/algonquin.jpg")),
+
+
             OutlinedButton(onPressed: (){  }, child: Text("Exit")) ],
 
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
