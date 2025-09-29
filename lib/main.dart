@@ -96,7 +96,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
     return Scaffold(   //for the whole page
-        bottomNavigationBar: BottomNavigationBar(
+       /* bottomNavigationBar: BottomNavigationBar(
             onTap: (itemIndex){
               if(itemIndex == 0)
               {
@@ -114,11 +114,11 @@ class _MyHomePageState extends State<MyHomePage> {
 
 
         drawer:Column(
-
-            children:[
-              Text("page 1", style: TextStyle(backgroundColor: Colors.white),),
-              Text("Page 2", style: TextStyle(backgroundColor: Colors.white),)
-            ]),
+          children: [
+            Text("page 1", style: TextStyle(backgroundColor: Colors.white),),
+            Text("Page 2", style: TextStyle(backgroundColor: Colors.white),)
+          ],
+        ),
 
         appBar: AppBar(
           actions: [
@@ -130,7 +130,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // the App.build method, and use it to set our appbar title.
           title: Text("Put anything here"),
         ),
-        /*
+
         body: Center(
           child:
           Padding(padding: EdgeInsets.fromLTRB(100, 0, 100, 0),
@@ -169,22 +169,71 @@ class _MyHomePageState extends State<MyHomePage> {
         )*/
 
       body: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween, // Space between sections
-        children: [
-          Text("By Meat", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children:[
+          Padding(
+            padding: const EdgeInsets.all(12.0),
+            child:Text( "Browse Category", style: TextStyle (fontSize: 42, fontWeight: FontWeight.bold,),
+            ),
+          ),
 
-          // Row of meat images will go here
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12.0),
+            child: Text(
+                "Not Sure WHAT recipie you are looking for?"
+                 "Do a search, or dive into our most POPULAR categories!",
+              style: TextStyle(
+                fontSize:22,
+                color: Colors.black,
+              ),
+            ),
+          ),
 
-          Text("By Course", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          SizedBox(height:20),
 
-          // Row of course images will go here
 
-          Text("By Dessert", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
 
-          // Row of dessert images will go here
+          Text("By Meat", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
+          SizedBox(height:15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children:[
+              buildCircle("images/beef.jpg", "Beef",true),
+              buildCircle("images/chicken.jpg", "Chicken",true),
+              buildCircle("images/pork.jpg", "Pork",true),
+              buildCircle("images/seaFood.jpg", "See Food",true),
+            ],
+          ),
+
+          SizedBox(height:40),
+          Text("By Course", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
+          SizedBox(height:15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children:[
+              buildCircleWithLabelBelow("images/mainDish.jpg", "Main Dishs",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/salad.jpg", "Salad",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/sideDish.jpg", "Side Dishes",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/crockpot.jpg", "Crockpot",Colors.deepPurple),
+            ],
+          ),
+
+          SizedBox(height:40),
+          Text("By Dessert", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
+          SizedBox(height:15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children:[
+              buildCircleWithLabelBelow("images/icecream.jpg", "Ice Cream",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/brownies.jpg", "Brownies",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/pies.jpg", "Pies",Colors.deepPurple),
+              buildCircleWithLabelBelow("images/cookies.jpg", "Cookies",Colors.deepPurple),
+            ],
+          ),
+
+
         ],
       ),
-
     );
   }
 
@@ -192,4 +241,43 @@ class _MyHomePageState extends State<MyHomePage> {
   {
 
   }
+
+Widget buildCircle(String path, String label, bool centerText){
+  return Stack(
+    alignment: centerText? Alignment.center : Alignment.bottomCenter,
+    children:[
+      CircleAvatar(
+        backgroundImage:AssetImage(path),
+        radius:50,
+      ),
+      Text(
+        label, style:const TextStyle(
+        color:Colors.white,
+        fontSize: 24,
+        fontWeight:FontWeight.bold,
+      ),
+      ),
+    ],
+  );
 }
+Widget buildCircleWithLabelBelow(String path, String label, Color textColor) {
+    return Column(
+      children: [
+        CircleAvatar(
+          backgroundImage: AssetImage(path),
+          radius: 50,
+        ),
+        SizedBox(height: 8),
+        Text(
+          label,
+          style:TextStyle(
+            color:textColor,
+            fontSize: 24,
+
+          )
+        )
+      ]
+    );
+}
+}
+
