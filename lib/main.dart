@@ -276,7 +276,7 @@ Widget buildCircleWithLabelBelow(String path, String label, Color textColor) {
           label,
           style:TextStyle(
             color:textColor,
-            fontSize: 24,
+            fontSize: 18,
 
           )
         )
