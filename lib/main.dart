@@ -171,6 +171,7 @@ class _MyHomePageState extends State<MyHomePage> {
         )*/
 
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children:[
           Padding(
@@ -196,7 +197,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
 
           Text("By Meat", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          SizedBox(height:15),
+          //SizedBox(height:15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children:[
@@ -209,7 +210,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           SizedBox(height:40),
           Text("By Course", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          SizedBox(height:15),
+          //SizedBox(height:15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children:[
@@ -222,7 +223,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
           SizedBox(height:40),
           Text("By Dessert", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          SizedBox(height:15),
+          //SizedBox(height:15),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children:[
