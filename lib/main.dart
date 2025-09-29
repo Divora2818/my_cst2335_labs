@@ -130,6 +130,7 @@ class _MyHomePageState extends State<MyHomePage> {
           // the App.build method, and use it to set our appbar title.
           title: Text("Put anything here"),
         ),
+        /*
         body: Center(
           child:
           Padding(padding: EdgeInsets.fromLTRB(100, 0, 100, 0),
@@ -165,7 +166,25 @@ class _MyHomePageState extends State<MyHomePage> {
                   ])
 
           ),
-        )
+        )*/
+
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween, // Space between sections
+        children: [
+          Text("By Meat", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+
+          // Row of meat images will go here
+
+          Text("By Course", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+
+          // Row of course images will go here
+
+          Text("By Dessert", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+
+          // Row of dessert images will go here
+        ],
+      ),
+
     );
   }
 
