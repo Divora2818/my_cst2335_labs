@@ -11,12 +11,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, //this hides the debug banner
-      title: 'Flutter Demo',
+      title: 'Lab2 Divora Negassi',
       theme: ThemeData(
         // This is the theme of your application.
         //
-
         // TRY THIS: Try running your application with "flutter run". You'll see
         // the application has a purple toolbar. Then, without quitting the app,
         // try changing the seedColor in the colorScheme below to Colors.green
@@ -59,25 +57,31 @@ class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
   var isChecked = false;
   var myFontSize = 0.0;
-  late TextEditingController _controller; //late means promise to initialize it later
+  //late TextEditingController _controller; //late means promise to initialize it later
+  final TextEditingController loginC = TextEditingController();
+  final TextEditingController passC = TextEditingController();
+
+  String tp = "";
+
+  var pic='images/question_mark.png';
 
   //you're visible
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(); //doing your promise to initialize
   }
 
   //you are being removed
   @override
   void dispose() {
-    super.dispose();
     //free memory:
-    _controller.dispose();
+    loginC.dispose();
+    passC.dispose();
+    super.dispose();
   }
 
 
-  void _incrementCounter() {
+  /*void _incrementCounter() {
     setState(() {
       // This call to setState tells the Flutter framework that something has
       // changed in this State, which causes it to rerun the build method below
@@ -86,7 +90,7 @@ class _MyHomePageState extends State<MyHomePage> {
       // called again, and so nothing would appear to happen.
       _counter++;
     });
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -96,192 +100,167 @@ class _MyHomePageState extends State<MyHomePage> {
     // The Flutter framework has been optimized to make rerunning build methods
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
-    return Scaffold(   //for the whole page
-       /* bottomNavigationBar: BottomNavigationBar(
-            onTap: (itemIndex){
-              if(itemIndex == 0)
-              {
-                //you clicked "Camera"
-              }
-              if(itemIndex == 1)
-              {
-                //you clicked "Phone"
-              }
-            },
-            items: [
-              BottomNavigationBarItem( icon: Icon(Icons.camera), label: 'Camera'  ),
-              BottomNavigationBarItem( icon: Icon(Icons.add_a_photo  ), label: 'Phone' ),
-            ]),
+    return Scaffold(
+      appBar: AppBar(
+        // TRY THIS: Try changing the color here to a specific color (to
+        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
+        // change color while the other colors stay the same.
+        backgroundColor: Theme
+            .of(context)
+            .colorScheme
+            .inversePrimary,
+        // Here we take the value from the MyHomePage object that was created by
+        // the App.build method, and use it to set our appbar title.
+        title: Text(widget.title),
+      ),
+      body: Center(
+        // Center is a layout widget. It takes a single child and positions it
+        // in the middle of the parent.
+        child: Column(
+          // Column is also a layout widget. It takes a list of children and
+          // arranges them vertically. By default, it sizes itself to fit its
+          // children horizontally, and tries to be as tall as its parent.
+          //
+          // Column has various properties to control how it sizes itself and
+          // how it positions its children. Here we use mainAxisAlignment to
+          // center the children vertically; the main axis here is the vertical
+          // axis because Columns are vertical (the cross axis would be
+          // horizontal).
+          //
+          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
+          // action in the IDE, or press "p" in the console), to see the
+          // wireframe for each widget.
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+
+            /*Padding(padding: EdgeInsets.fromLTRB(0, 50, 0, 0),
+                child: Text("You have typed:  ${loginC.text}")),
+            Semantics(child: Image.asset(
+                "images/algonquin.jpg", height: 100, width: 100),
+              label: 'Algonquin College Logo',),
+            ElevatedButton(onPressed: () { //paste the text written
+              setState(() {
+                var txt = loginC.text;
+                //overwrite the text in textfield:
+                loginC.text = "see your text above:";
+              });
+            }
+              //<-- Lambda, or anonymous function
+              ,
+              child: Image.asset(
+                  "images/algonquin.jpg", height: 50, width: 50),),*/
+            /*Checkbox(value: isChecked, onChanged: (newChecked) {
+              setState(() {
+                isChecked = newChecked ??
+                    false; // ! is non-null assertion. If it null, get red screen
+              });
+            }),
+            Switch(value: isChecked, onChanged: (newChecked) {
+              setState(() {
+                isChecked =
+                    newChecked; // ! is non-null assertion. If it null, get red screen
+              });
+            }),*/
+            Padding(
+                padding: const EdgeInsets.fromLTRB(50, 0, 50, 50),
+                child: TextField(
+                    controller: loginC,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      hintText: "Enter your login name",
+                      labelText: "Login",
+                    )
+                )
+            ),
 
 
-        drawer:Column(
-          children: [
-            Text("page 1", style: TextStyle(backgroundColor: Colors.white),),
-            Text("Page 2", style: TextStyle(backgroundColor: Colors.white),)
+            Padding(
+                padding: const EdgeInsets.fromLTRB(50, 0, 50, 50),
+                child: TextField(
+                    controller: passC,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      hintText: "Enter Password",
+                      labelText: "Password",
+                    )
+                )
+            ),
+            ElevatedButton (
+              onPressed:() {
+                setState(() {
+                  tp = passC.text;
+
+                  if (tp== "QWERTY123") {
+                    pic= "images/light_bulb.png";
+                  }
+                  else{
+                    pic="images/stop_sign.png";
+                  }
+                });
+              },
+
+              style: ElevatedButton.styleFrom(
+                textStyle:TextStyle(
+                  fontSize:25,
+                  color:Colors.blue,
+                  fontWeight: FontWeight.bold,
+                ),
+                padding: EdgeInsets.symmetric(horizontal:40, vertical:20),
+              ),
+              child: const Text ("Login"),
+            ),
+
+
+            Semantics(
+              label: 'Login result image based on the correctness of the password',
+              child: Image.asset(
+                pic,
+                height: 300,
+                width:300,
+              ),
+            ),
+
+
+            Text(
+              "You typed: $tp as a password",
+              style: const TextStyle(fontSize:16),
+            ),
+
+
           ],
         ),
 
-        appBar: AppBar(
-          actions: [
-            OutlinedButton(onPressed: (){  }, child: Image.asset("images/algonquin.jpg")),
 
-
-            OutlinedButton(onPressed: (){  }, child: Text("Exit")) ],
-
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          // Here we take the value from the MyHomePage object that was created by
-          // the App.build method, and use it to set our appbar title.
-          title: Text("Put anything here"),
-        ),
-
-        body: Center(
-          child:
-          Padding(padding: EdgeInsets.fromLTRB(100, 0, 100, 0),
-              child:
-              Column(
-                  crossAxisAlignment:CrossAxisAlignment.start,
-
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: <Widget>[
-
-
-                    Text("One-pan skillet cookie", style: TextStyle(fontSize: 50.0, color: Colors.deepOrange ),),
-                    Text("Ingredient list"),
-                    Spacer(),
-                    Row(mainAxisAlignment: MainAxisAlignment.start,
-                      children: [Icon(Icons.ac_unit_sharp), Text("one stick of butter"),],),
-
-                    Row(mainAxisAlignment: MainAxisAlignment.start,
-                      children: [Icon(Icons.ac_unit_sharp), Text("sugar"),],),
-
-
-                    Row(mainAxisAlignment: MainAxisAlignment.start,
-                      children: [Icon(Icons.ac_unit_sharp), Text("flour"),],),
-
-
-                    Row(mainAxisAlignment: MainAxisAlignment.start,
-                      children: [Icon(Icons.ac_unit_sharp), Text("choicolate"),],),
-                    Spacer(),
-                    CircleAvatar(
-                        backgroundImage: AssetImage('images/algonquin.jpg'),
-                        radius:20
-                    )
-                  ])
-
-          ),
-        )*/
-
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children:[
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child:Text( "Browse Category", style: TextStyle (fontSize: 42, fontWeight: FontWeight.bold,),
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Text(
-                "Not Sure WHAT recipie you are looking for?"
-                 "Do a search, or dive into our most POPULAR categories!",
-              style: TextStyle(
-                fontSize:22,
-                color: Colors.black,
-              ),
-            ),
-          ),
-
-          SizedBox(height:20),
-
-
-
-          Text("By Meat", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          //SizedBox(height:15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children:[
-              buildCircle("images/beef.jpg", "Beef",true),
-              buildCircle("images/chicken.jpg", "Chicken",true),
-              buildCircle("images/pork.jpg", "Pork",true),
-              buildCircle("images/seaFood.jpg", "See Food",true),
-            ],
-          ),
-
-          SizedBox(height:40),
-          Text("By Course", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          //SizedBox(height:15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children:[
-              buildCircleWithLabelBelow("images/mainDish.jpg", "Main Dishs",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/salad.jpg", "Salad",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/sideDish.jpg", "Side Dishes",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/crockpot.jpg", "Crockpot",Colors.deepPurple),
-            ],
-          ),
-
-          SizedBox(height:40),
-          Text("By Dessert", style: TextStyle(fontSize:32, fontWeight: FontWeight.bold)),
-          //SizedBox(height:15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children:[
-              buildCircleWithLabelBelow("images/icecream.jpg", "Ice Cream",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/brownies.jpg", "Brownies",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/pies.jpg", "Pies",Colors.deepPurple),
-              buildCircleWithLabelBelow("images/cookies.jpg", "Cookies",Colors.deepPurple),
-            ],
-          ),
-
-
-        ],
-      ),
-    );
+      ),);
   }
 
   void buttonClicked()
   {
 
   }
+}
 
-Widget buildCircle(String path, String label, bool centerText){
-  return Stack(
-    alignment: centerText? Alignment.center : Alignment.bottomCenter,
-    children:[
-      CircleAvatar(
-        backgroundImage:AssetImage(path),
-        radius:50,
-      ),
-      Text(
-        label, style:const TextStyle(
-        color:Colors.white,
-        fontSize: 24,
-        fontWeight:FontWeight.bold,
-      ),
-      ),
-    ],
-  );
-}
-Widget buildCircleWithLabelBelow(String path, String label, Color textColor) {
-    return Column(
-      children: [
-        CircleAvatar(
-          backgroundImage: AssetImage(path),
-          radius: 50,
-        ),
-        SizedBox(height: 8),
-        Text(
-          label,
-          style:TextStyle(
-            color:textColor,
-            fontSize: 18,
 
-          )
-        )
-      ]
-    );
-}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

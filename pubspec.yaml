@@ -71,6 +71,10 @@ flutter:
     - images/icecream.jpg
     - images/seaFood.jpg
     - images/sideDish.jpg
+    - images/light_bulb.png
+    - images/question_mark.png
+    - images/stop_sign.png
+
 
 
 
